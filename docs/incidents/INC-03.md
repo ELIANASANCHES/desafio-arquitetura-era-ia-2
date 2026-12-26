@@ -44,5 +44,5 @@ Apagar no `reindex` os trechos sem documento correspondente e invalidar o cache 
 
 ## Rastreabilidade
 
-- ADR: a preencher
+- ADR: `docs/adr/0003-invalidacao-de-derivados-quando-a-base-muda.md`
 - Itens da suíte: `inc03-documento-removido`, `inc03-documento-alterado`

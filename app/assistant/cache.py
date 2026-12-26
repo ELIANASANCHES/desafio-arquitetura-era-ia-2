@@ -48,3 +48,9 @@ def put_semantic(tenant_id: str, question: str, embedding: list[float], response
     with db.connect() as conn:
         conn.execute("INSERT INTO semantic_cache (tenant_id, question, embedding, response) VALUES (%s, %s, %s::vector, %s)",
                      (tenant_id, question, db.vector_literal(embedding), Jsonb(response)))
+
+
+def invalidate(conn, tenant_id: str) -> None:
+    """Descarta as respostas da empresa: derivam de uma base que mudou."""
+    conn.execute("DELETE FROM answer_cache WHERE tenant_id = %s", (tenant_id,))
+    conn.execute("DELETE FROM semantic_cache WHERE tenant_id = %s", (tenant_id,))
