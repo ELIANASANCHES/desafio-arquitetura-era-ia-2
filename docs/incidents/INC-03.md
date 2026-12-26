@@ -45,4 +45,4 @@ Apagar no `reindex` os trechos sem documento correspondente e invalidar o cache 
 ## Rastreabilidade
 
 - ADR: a preencher
-- Itens da suíte: a preencher
+- Itens da suíte: `inc03-documento-removido`, `inc03-documento-alterado`

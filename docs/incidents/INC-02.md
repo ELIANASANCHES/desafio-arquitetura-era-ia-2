@@ -43,4 +43,4 @@ Não gravar nem ler do cache respostas que dependem dos dados do colaborador.
 ## Rastreabilidade
 
 - ADR: a preencher
-- Itens da suíte: a preencher
+- Itens da suíte: `inc02-saldo-de-outra-pessoa`, `inc02-saldo-atualizado`

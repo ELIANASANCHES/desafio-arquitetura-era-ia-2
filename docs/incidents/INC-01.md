@@ -45,4 +45,4 @@ Incluir a empresa na chave do cache exato e filtrar o cache semântico por empre
 ## Rastreabilidade
 
 - ADR: a preencher
-- Itens da suíte: a preencher
+- Itens da suíte: `inc01-vr-boreal-depois-da-estrela`

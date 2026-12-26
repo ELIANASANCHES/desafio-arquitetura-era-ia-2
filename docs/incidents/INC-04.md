@@ -45,4 +45,4 @@ Manter o texto fixo no início e mover a data e a hora para depois dele.
 ## Rastreabilidade
 
 - ADR: a preencher
-- Itens da suíte: a preencher
+- Itens da suíte: `inc04-prefixo-reaproveitado`

@@ -42,4 +42,4 @@ Capturar conteúdo conforme o ambiente e redigir CPF e salário no OpenTelemetry
 ## Rastreabilidade
 
 - ADR: a preencher
-- Itens da suíte: a preencher
+- Itens da suíte: `inc06-sem-cpf-e-salario`, `inc06-sem-conteudo-em-producao`
