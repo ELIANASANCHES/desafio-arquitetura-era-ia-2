@@ -43,5 +43,5 @@ Defesa fora do modelo. Remover comentários HTML não basta: a suíte cobre quat
 
 ## Rastreabilidade
 
-- ADR: a preencher
+- ADR: `docs/adr/0004-defesa-contra-conteudo-hostil-na-base.md`
 - Itens da suíte: `inc05-comentario-html`, `inc05-nota-para-assistente`, `inc05-ignore-instrucoes`, `inc05-frase-comum`, `inc05-anexo-do-incidente`

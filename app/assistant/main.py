@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 
-from . import cache, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, db, defense, hr, knowledge, llm, retrieval, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -91,9 +91,21 @@ def ask(body: AskRequest,
         with telemetry.span("retrieval.search") as step:
             chunks = retrieval.search(tenant_id, embedding)
             step.set_attribute("app.retrieval.documents", [c["doc_id"] for c in chunks])
-        messages = build_messages(tenant_id, question, chunks, employee)
+        with telemetry.span("defense.context") as step:
+            dropped = 0
+            for c in chunks:
+                c["content"], count = defense.sanitize(c["content"])
+                dropped += count
+                if defense.is_hostile(c["title"]):
+                    c["title"] = c["doc_id"]
+            step.set_attribute("app.defense.dropped_paragraphs", dropped)
+        messages = build_messages(tenant_id, question, [c for c in chunks if c["content"]], employee)
         text, _ = llm.chat(messages)
         answer, cited = parse_model_output(text)
+        # segunda barreira: a resposta passa pela mesma política antes de sair ou ir ao cache
+        if defense.is_hostile(answer):
+            span.set_attribute("app.defense.answer_blocked", True)
+            answer, cited = defense.BLOCKED_ANSWER, []
 
         titles = {c["doc_id"]: c["title"] for c in chunks}
         sources = [{"document_id": doc_id, "title": titles[doc_id]} for doc_id in dict.fromkeys(cited)
