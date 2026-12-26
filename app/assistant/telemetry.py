@@ -1,5 +1,7 @@
 """Traces da aplicação, exportados por OTLP/HTTP."""
 
+import json
+
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import Resource
@@ -19,3 +21,16 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+def span(name: str, **options):
+    return tracer.start_as_current_span(name, **options)
+
+
+def capture(current_span, name: str, value) -> None:
+    """Único ponto por onde conteúdo entra no trace."""
+    if not config.CAPTURE_CONTENT:
+        return
+    if not isinstance(value, str):
+        value = json.dumps(value, ensure_ascii=False)
+    current_span.set_attribute(name, value)
