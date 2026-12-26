@@ -44,5 +44,5 @@ Incluir a empresa na chave do cache exato e filtrar o cache semântico por empre
 
 ## Rastreabilidade
 
-- ADR: a preencher
+- ADR: `docs/adr/0001-chave-e-politica-do-cache-de-respostas.md`
 - Itens da suíte: `inc01-vr-boreal-depois-da-estrela`

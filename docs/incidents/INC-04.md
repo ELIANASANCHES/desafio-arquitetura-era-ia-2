@@ -44,5 +44,5 @@ Manter o texto fixo no início e mover a data e a hora para depois dele.
 
 ## Rastreabilidade
 
-- ADR: a preencher
+- ADR: `docs/adr/0002-estrutura-do-prompt-para-o-cache-do-provider.md`
 - Itens da suíte: `inc04-prefixo-reaproveitado`

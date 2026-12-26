@@ -42,5 +42,5 @@ Não gravar nem ler do cache respostas que dependem dos dados do colaborador.
 
 ## Rastreabilidade
 
-- ADR: a preencher
+- ADR: `docs/adr/0001-chave-e-politica-do-cache-de-respostas.md`
 - Itens da suíte: `inc02-saldo-de-outra-pessoa`, `inc02-saldo-atualizado`

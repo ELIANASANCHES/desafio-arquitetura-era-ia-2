@@ -63,23 +63,29 @@ def ask(body: AskRequest,
             telemetry.capture(span, "app.answer", response["answer"])
             return {**response, "origin": origin}
 
-        with telemetry.span("cache.exact") as step:
-            cached = cache.get_exact(question)
-            step.set_attribute("app.cache.hit", cached is not None)
-        if cached is not None:
-            return reply(cached, "exact_cache")
+        # pergunta pessoal depende de quem pergunta e do RH naquele momento: não lê nem grava cache
+        cacheable = not hr.is_personal(question)
+        span.set_attribute("app.cacheable", cacheable)
+
+        if cacheable:
+            with telemetry.span("cache.exact") as step:
+                cached = cache.get_exact(tenant_id, question)
+                step.set_attribute("app.cache.hit", cached is not None)
+            if cached is not None:
+                return reply(cached, "exact_cache")
 
         embedding = llm.embed([question])[0]
-        with telemetry.span("cache.semantic") as step:
-            semantic = cache.get_semantic(embedding)
-            step.set_attribute("app.cache.hit", semantic is not None)
+        if cacheable:
+            with telemetry.span("cache.semantic") as step:
+                semantic = cache.get_semantic(tenant_id, embedding)
+                step.set_attribute("app.cache.hit", semantic is not None)
+                if semantic is not None:
+                    step.set_attribute("app.semantic_similarity", semantic[1])
             if semantic is not None:
-                step.set_attribute("app.semantic_similarity", semantic[1])
-        if semantic is not None:
-            return reply(semantic[0], "semantic_cache")
+                return reply(semantic[0], "semantic_cache")
 
         employee = None
-        if x_employee_id and hr.is_personal(question):
+        if x_employee_id and not cacheable:
             with telemetry.span("hr.get_employee"):
                 employee = hr.get_employee(tenant_id, x_employee_id)
         with telemetry.span("retrieval.search") as step:
@@ -94,9 +100,10 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        with telemetry.span("cache.write"):
-            cache.put_exact(question, response)
-            cache.put_semantic(question, embedding, response)
+        if cacheable:
+            with telemetry.span("cache.write"):
+                cache.put_exact(tenant_id, question, response)
+                cache.put_semantic(tenant_id, question, embedding, response)
 
         return reply(response, "model")
 
